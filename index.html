@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261129120000">
+<link rel="stylesheet" href="styles.css?v=20261129150000">
 <script>document.documentElement.classList.add('reveal-ready')</script>
 </head>
 <body>
@@ -193,10 +193,10 @@
     <div class="wrap">
 
       <div class="spec stat-tiles" style="--cols:4" data-reveal>
-        <div><span class="n">01 · Own</span><b class="big">1 → 54</b><h3>Identified impressions a week</h3><p>Curie Briefs end to end, counted on real physicians only.</p></div>
-        <div><span class="n">02 · Ship</span><b class="big">Nov 2026</b><h3>Daily “For You” pack</h3><p>From concept to release with engineering.</p><a class="link-sweep open" href="curie-briefs-for-you.html">Read the case study <i>→</i></a></div>
-        <div><span class="n">03 · Listen</span><b class="big">2</b><h3>Physician interviews</h3><p>Plus a survey testing writing styles before rollout.</p></div>
-        <div><span class="n">04 · Grow</span><b class="big">4</b><h3>Specialty email segments</h3><p>Plus Google Search Ads and a 50-brief AI quality dataset.</p></div>
+        <div><span class="n">01 · Own</span><b class="big count" aria-label="1 → 54"><span data-to="1">1</span> <i class="count-arrow">→</i> <span data-from="1" data-to="54">54</span></b><h3>Identified impressions a week</h3><p>Curie Briefs end to end, counted on real physicians only.</p></div>
+        <div><span class="n">02 · Ship</span><b class="big count" aria-label="Nov 2026"><i class="count-fade">Nov</i> <span data-from="2019" data-to="2026">2026</span></b><h3>Daily “For You” pack</h3><p>From concept to release with engineering.</p><a class="link-sweep open" href="curie-briefs-for-you.html">Read the case study <i>→</i></a></div>
+        <div><span class="n">03 · Listen</span><b class="big count" aria-label="10"><span data-from="0" data-to="10">10</span></b><h3>Physician interviews</h3><p>Plus a survey testing writing styles before rollout.</p></div>
+        <div><span class="n">04 · Grow</span><b class="big count" aria-label="4"><span data-from="0" data-to="4">4</span></b><h3>Specialty email segments</h3><p>Plus Google Search Ads and a 50-brief AI quality dataset.</p></div>
       </div>
     </div>
   </section>
@@ -372,6 +372,7 @@
 
 <script src="roadmap.js?v=202611271832" defer></script>
 <script src="flipcard.js?v=202611271832" defer></script>
+<script src="countup.js?v=20261129150000" defer></script>
 <script src="parallax.js?v=20261127185852" defer></script>
 </body>
 </html>

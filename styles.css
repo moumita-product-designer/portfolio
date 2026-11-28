@@ -549,6 +549,11 @@ pre.code code{background:none;border:0;padding:0;font-size:inherit;overflow-wrap
 /* lighter blocks below the road map */
 .stat-tiles > div{gap:10px}
 .stat-tiles .big{font-family:var(--f-display);font-weight:500;font-size:clamp(40px,4.2vw,64px);line-height:1;letter-spacing:-.045em;margin-top:6px;white-space:nowrap}
+.stat-tiles .count span{display:inline-block;text-align:left}
+.stat-tiles .count i{font-style:normal;display:inline-block}
+.count.is-armed .count-arrow{opacity:0;transform:translateX(-14px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.count.is-armed .count-fade{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.count.is-armed.is-counting .count-arrow,.count.is-armed.is-counting .count-fade{opacity:1;transform:none}
 .stat-tiles h3{font-size:clamp(18px,1.5vw,21px)}
 .stat-tiles p{font-size:15px}
 .skill-chips ul{display:flex;flex-wrap:wrap;gap:8px}
