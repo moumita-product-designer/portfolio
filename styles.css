@@ -180,6 +180,7 @@ section{scroll-margin-top:72px}
 .contact .eyebrow{color:#9A9A9A}
 .contact h2{font-size:clamp(44px,8vw,120px);line-height:.98;letter-spacing:-.045em;margin:24px auto 0;max-width:14ch}
 .contact .mail{display:block;margin-top:28px;font-family:var(--f-display);font-size:clamp(18px,2.2vw,28px);letter-spacing:-.01em;color:#CFCFCF;user-select:all;overflow-wrap:anywhere}
+.contact-note{max-width:46ch;margin:20px auto 0;font-size:clamp(15px,1.4vw,18px);line-height:1.55;color:#9A9A9A}
 .contact-ctas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
 .contact .btn{background:var(--contact-ink);color:var(--contact-bg);border-color:var(--contact-ink)}
 .contact .btn:hover{background:#E8E8E8}
