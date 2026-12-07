@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper Generator · Moumita Roy Chowdhury</title>
+<meta name="description" content="How I designed and built a Claude Code plugin that turns a Word doc, markdown file or pasted draft into a finished, on-brand ZoomRx whitepaper, without waiting on the design team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap">
+<link rel="stylesheet" href="styles.css?v=20261127185236">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html">m.rc/</a>
+    <ul id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#work">Works</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+    </ul>
+    <a class="btn" href="#contact">Let's talk</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap case-head">
+    <a class="back mono" href="index.html#work">← All works</a>
+    <figure class="case-thumb"><img src="images/whitepaper-generator.webp" width="1600" height="1000" alt="Word, Claude and PDF icons connected in a row beside a tilted grid of whitepaper page layouts"></figure>
+    <span class="mono" style="display:block">CASE STUDY · CLAUDE CODE PLUGIN</span>
+    <h1 class="long">Whitepaper Generator: from a design-team queue to an on-brand PDF in one prompt</h1>
+    <p class="lede">I designed and built a Claude Code plugin that turns a Word doc, markdown file or pasted draft into a finished, on-brand ZoomRx whitepaper or industry article. It writes nothing for the author. It takes their words and does the layout, data visuals, illustration and quality checks that used to wait on the visual design team.</p>
+  </section>
+
+  <article class="wrap case-page"><div class="case">
+
+          <div class="facts facts-3">
+            <div><span class="mono">Role</span><p>Product Designer, Product Experience team. I owned the problem framing, layout system, build, testing and rollout</p></div>
+            <div><span class="mono">Timeline</span><p>V1 released 14 May 2026, now on v0.3.0</p></div>
+            <div><span class="mono">Worked with</span><p>Shane Becerra (manager and reviewer), marketing team (pilot users), visual design team (benchmark for quality)</p></div>
+            <div><span class="mono">Built with</span><p>Claude Code plugin (skills, subagents, hooks), Node.js, Playwright, pdf-lib, the ZoomRx brand-asset MCP server</p></div>
+            <div><span class="mono">Output</span><p>Two PDF layouts: whitepaper (10+ pages) and industry article (about 6 pages)</p></div>
+            <div><span class="mono">Status</span><p>Published to ZoomRx's internal plugin marketplace</p></div>
+          </div>
+
+          <div class="big-nums">
+            <div><b>2</b><span>layouts, matched to designer-approved reference PDFs</span></div>
+            <div><b>20+</b><span>on-brand chart, diagram, table and callout types</span></div>
+            <div><b>16</b><span>defect categories guarded</span></div>
+            <div><b>4</b><span>layers of quality checks</span></div>
+          </div>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">The problem</span><h3>Finished writing, waiting on design</h3>
+          <p>Every ZoomRx whitepaper had to pass through the visual design team before it could ship. Authors finished the writing, then waited for a designer to lay it out, build the charts and pick illustrations.</p>
+          <p>That created three issues:</p>
+          <ul class="doc-list">
+            <li><b>A queue.</b> Thought leadership competed with every other design request, so finished writing sat idle.</li>
+            <li><b>Drift.</b> Each designer interpreted the brand slightly differently, so whitepapers did not look like a set.</li>
+            <li><b>Lost data.</b> When authors converted Word drafts by hand, embedded charts and styled tables were often dropped or rebuilt off-brand.</li>
+          </ul>
+          <div class="callout">
+            <b>The question I set out to answer</b>
+            <p>Could the layout, visuals and brand rules be encoded well enough that an author gets a design-team-quality PDF without opening a design tool?</p>
+          </div>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">My role</span><h3>Designer, builder and owner, end to end</h3>
+          <p>I owned this end to end, which is unusual for a designer and is the main reason I'm showing it.</p>
+          <ul class="decisions">
+            <li><b>Design</b><span>Reverse-engineered two golden reference PDFs into a layout anatomy, a spacing scale and a component vocabulary.</span></li>
+            <li><b>Build</b><span>Wrote the plugin, the render engine, the Word-doc extractor and two AI subagents (a designer and a QA reviewer).</span></li>
+            <li><b>Systems</b><span>Connected it to the <a href="brand-asset-pipeline.html">brand-asset MCP server</a> I had already built, so illustrations come from the same source of truth as the rest of ZoomRx.</span></li>
+            <li><b>Testing and rollout</b><span>Benchmarked output against the design team, ran a pilot with marketing, fixed what broke in validation, and wrote the guide for non-technical users.</span></li>
+          </ul>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">Key design decisions</span><h3>Six decisions that shaped the system</h3>
+          <ol class="walk">
+            <li><span><b>Start from what designers already shipped, not a blank template.</b> I took two finished PDFs from the design team, one whitepaper and one industry article, and broke them down page by page: cover, author page, table of contents, content pages, dividers, back cover. Every component in the plugin maps to something a designer had already approved.</span></li>
+            <li><span><b>One spacing scale, no magic numbers.</b> Inconsistent gaps were the fastest way to make output look automated. I defined a single six-step vertical rhythm and made every block reference it, so a stat block and a quote sit with the same breathing room on every page.</span></li>
+            <li><span><b>Give the AI a vocabulary, not a canvas.</b> Instead of letting the model draw freely, I built a fixed set of on-brand blocks: stat callouts, bar and donut charts, process flows, comparison cards, heatmaps, quotes and more. The designer agent's job is to choose the right block for each point in the text. That kept the output on-brand while still varying page to page.</span></li>
+            <li><span><b>Preserve the author's structure.</b> Section order in the source is treated as fixed. The plugin never regroups content by topic, because the author's argument and the table of contents both depend on that order.</span></li>
+            <li><span><b>Mirror charts from Word docs instead of dropping them.</b> When a source .docx has embedded infographics or styled tables, the plugin extracts each one, looks at it, and rebuilds it in ZoomRx colours and type with the same structure.</span></li>
+            <li><span><b>Refuse to ship broken output.</b> A tool that sometimes produces a bad PDF gets abandoned. I designed the system to fail loudly with a specific reason rather than hand over something an author would have to fix by hand. More on this below.</span></li>
+          </ol>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">How it works</span><h3>One prompt, one pipeline</h3>
+          <p>The author asks in plain language, for example “Turn this Word doc into a ZoomRx whitepaper”. The plugin runs the rest as one pipeline, and every step uses the same brand tokens, so nothing is styled by hand.</p>
+          <div class="flow">
+            <div><b>Author asks</b><span>A Word doc, markdown file or pasted draft, and one plain-language request.</span></div>
+            <div><b>Source is read</b><span>Text, section order and any embedded charts or tables are extracted from the draft.</span></div>
+            <div class="gate"><b>Designer agent chooses</b><span>Picks the right on-brand block for each point and an illustration from the brand-asset library.</span></div>
+            <div><b>Render and check</b><span>The engine lays out every page from shared tokens, with checks before, during and after rendering.</span></div>
+            <div class="gate"><b>QA agent reviews</b><span>Looks at every rendered page, fixes and re-renders, then reports pass or fail.</span></div>
+          </div>
+          <p>The two AI steps (outlined) sit between deterministic ones: the model decides what to show, but the code decides how it looks and whether it is fit to ship.</p>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">Designing for trust</span><h3>Quality gates, so nobody checks page by page</h3>
+          <p>The hardest design problem was not making one good PDF. It was making sure people could trust every PDF without checking it page by page.</p>
+          <p>I logged every defect that came up across test renders and grouped them into <b>16 recurring categories</b>: text bleeding into the footer, a callout orphaned from its heading, white text on a white footer, an icon placed where a hero illustration should be, clipped labels inside diagrams, and so on. Each category got its own check, at the earliest point it could be caught.</p>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th>Layer</th><th>When it runs</th><th>What it catches</th></tr></thead>
+              <tbody>
+                <tr><td>Preflight</td><td data-label="When it runs">Before rendering</td><td data-label="What it catches">Missing title or author details, unresolved images, wrong asset type in a slot, off-palette colours in custom figures</td></tr>
+                <tr><td>Midflight</td><td data-label="When it runs">After layout, before the PDF is written</td><td data-label="What it catches">Content overflowing a page, footer contrast mismatches, incomplete back cover, clipped diagram text, table of contents overflow</td></tr>
+                <tr><td>Postflight</td><td data-label="When it runs">After the PDF is written</td><td data-label="What it catches">Wrong page count or page size</td></tr>
+                <tr><td>Visual QA agent</td><td data-label="When it runs">Last</td><td data-label="What it catches">Anything that looks wrong to a reader. It renders every page to an image, reviews it, fixes and re-renders up to 3 times, then reports pass or fail</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <b>The rule behind all of it</b>
+            <p>The plugin never claims success on broken output. If a check fails, the author gets the exact block to shorten or fix instead of a PDF with a silent problem in it.</p>
+          </div>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">Testing against the designers</span><h3>Benchmarked against the people it stands in for</h3>
+          <p>I didn't want to judge the output against my own taste, so I benchmarked it against the people it was meant to stand in for. I ran <b>7 whitepapers</b> through the plugin and put each next to the version the visual design team had made from the same content.</p>
+          <p>The side-by-side showed the plugin was already consistent and well structured: table of contents, author page, callouts and pull quotes were all in place every time. It also showed where it fell short:</p>
+          <ul class="doc-list">
+            <li><b>Every paper followed the same skeleton, whatever the topic.</b> Designer versions felt commissioned; mine felt templated.</li>
+            <li><b>The voice sat in one register.</b></li>
+            <li><b>Letter-spacing on running headers was overused.</b></li>
+          </ul>
+          <p>I split the fixes into quick wins for V1 (tighter letter-spacing, clearer labels, more varied covers, optional sections) and deeper changes for later (topic-aware structure, a richer block vocabulary, a visual review step). Later versions added a visual QA step and a much larger chart and diagram set, both from that list.</p>
+
+          <h4 class="sub">A pilot with marketing</h4>
+          <p>In parallel I ran a pilot with the marketing team. I built a feedback workbook where each tester logged the prompt they entered, linked the PDF, and rated it from 1 to 5 on seven dimensions: cover, structure and flow, content quality, visual design, data and callouts, brand alignment and overall polish. It also asked whether they had to edit anything by hand, and how much time it saved.</p>
+          <p>Technical validation surfaced three real-world blockers that never showed up on my machine: a Playwright version mismatch, sandboxed environments blocking brand illustrations from S3, and a stat block rendering bug. I fixed all three before wider release.</p>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">Rollout</span><h3>Built for people who aren't engineers</h3>
+          <p>The people who write whitepapers are not engineers, and Claude Code plugins were new to most of them. The tool was only useful if a marketer could install and run it without help.</p>
+          <ul class="doc-list">
+            <li><b>One-command install.</b> I published it to ZoomRx's internal plugin marketplace so it installs with one command and updates in place.</li>
+            <li><b>Nothing to configure.</b> A setup hook installs everything the renderer needs on first use, in about 30 seconds.</li>
+            <li><b>A guide rewritten twice for a non-technical reader.</b> Three install paths became one. Jargon became plain language: “activate” became “turn the plugin on”, “add the marketplace” became “connect it to the plugin library”. The web app path moved first because that's where most people start.</li>
+            <li><b>Conversational to use.</b> “Turn this Word doc into a ZoomRx whitepaper” is enough.</li>
+          </ul>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">Outcomes</span><h3>From a writer's draft to a print-ready PDF, with no hand-off</h3>
+          <p>What shipped is a complete path from a writer's draft to a print-ready, on-brand PDF, with no design tool and no hand-off.</p>
+          <div class="scroll">
+            <table class="tbl">
+              <thead><tr><th>What</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Layouts</td><td data-label="Result">2 (whitepaper and industry article), both matched to designer-approved reference PDFs</td></tr>
+                <tr><td>Accepted inputs</td><td data-label="Result">Markdown, Word (.docx) with charts rebuilt on-brand, or pasted text</td></tr>
+                <tr><td>On-brand visual blocks</td><td data-label="Result">20+ chart, diagram, table and callout types</td></tr>
+                <tr><td>Defect categories guarded</td><td data-label="Result">16, across 4 check layers</td></tr>
+                <tr><td>Distribution</td><td data-label="Result">Internal plugin marketplace, one-command install</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cs-sec prose-block">
+          <span class="mono sec-label">What I learned and what's next</span><h3>Reliability is a design problem</h3>
+          <ul class="decisions">
+            <li><b>Reliability is a design problem</b><span>I expected the visual layer to take most of the effort. Most of it went into making failures visible and specific, because one bad PDF costs more trust than ten good ones earn.</span></li>
+            <li><b>Benchmark against the people you're replacing</b><span>Comparing my output to the design team's was uncomfortable and was the most useful thing I did. “Consistent” and “good” turned out to be different bars.</span></li>
+            <li><b>Constraints make AI output better</b><span>A fixed block vocabulary and a single spacing scale gave the model fewer ways to be wrong, and the results improved because of it.</span></li>
+            <li><b>The docs are part of the product</b><span>A tool that non-technical people can't install doesn't get used, so the guide got as much iteration as the renderer.</span></li>
+          </ul>
+          <h4 class="sub">What's next</h4>
+          <ul class="doc-list">
+            <li><b>Topic-aware structure and voice,</b> so a pricing paper and a clinical paper don't share the same skeleton.</li>
+            <li><b>A designer review checkpoint</b> for high-visibility pieces.</li>
+            <li><b>Extending the same approach</b> to other branded formats.</li>
+          </ul>
+        </section>
+
+  </div></article>
+
+  <section class="wrap">
+    <a class="next" href="account-setup-banner.html">
+      <div><span class="mono">Next project</span><h2>Account Setup Banner →</h2></div>
+      <span class="mono">(03)</span>
+    </a>
+  </section>
+</main>
+
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="f-top">
+      <h2>Let's work<br>together.</h2>
+      <div class="f-cta">
+        <span class="mono">Drop me a line</span>
+        <span class="mail" id="email">moumita.product.designer@<br>gmail.com</span>
+        <button class="copy" id="copyBtn" type="button">Copy email</button>
+      </div>
+    </div>
+    <div class="f-grid">
+      <div><span class="mono">Location</span><p>Kolkata, India</p></div>
+      <div><span class="mono">Socials</span><ul><li><a href="https://www.linkedin.com/in/moumita-roy-chowdhury-359798179/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.behance.net/moumitaroy73b6" target="_blank" rel="noopener">Behance ↗</a></li></ul></div>
+      <div><span class="mono">Menu</span><ul><li><a href="index.html">Home</a></li><li><a href="index.html#work">Works</a></li><li><a href="index.html#skills">Skills</a></li><li><a href="index.html#experience">Experience</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span class="mono">©2026 Moumita Roy Chowdhury, all rights reserved</span>
+      <a class="mono" href="#top" style="text-decoration:none">Back to top ↑</a>
+    </div>
+    <span class="wordmark" aria-hidden="true">moumita</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav=document.querySelector('.nav'),mb=document.querySelector('.menu-btn');
+  if(nav&&mb){
+    function setMenu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')}
+    mb.addEventListener('click',function(){setMenu(!nav.classList.contains('open'))});
+    nav.querySelectorAll('ul a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  }
+  var btn=document.getElementById('copyBtn'),el=document.getElementById('email');
+  btn.addEventListener('click',function(){
+    var t=el.textContent.trim();
+    function done(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy email'},1800)}
+    function fb(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, press Ctrl+C'}
+    try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}
+  });
+})();
+</script>
+
+<script src="parallax.js?v=20261127185852" defer></script>
+</body>
+</html>
