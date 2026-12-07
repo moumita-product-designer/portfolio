@@ -633,3 +633,9 @@ html[data-theme="dark"] .hero .eternal-grid{opacity:.55}
 [data-px]{translate:0 var(--py,0px);will-change:translate}
 .px-inner{scale:1.13}
 .work-media,.case-thumb{overflow:hidden}
+
+/* a lone last card (odd count under the featured one) spans the row, image beside text */
+.works > .work:last-child:nth-child(even){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.works > .work:last-child:nth-child(even) .work-media{border-bottom:0;border-right:1px solid var(--line)}
+.works > .work:last-child:nth-child(even) .work-body{align-content:center}
+@media (max-width:820px){.works > .work:last-child:nth-child(even){grid-template-columns:1fr}.works > .work:last-child:nth-child(even) .work-media{border-right:0;border-bottom:1px solid var(--line)}}
